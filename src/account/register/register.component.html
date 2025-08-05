@@ -1,0 +1,180 @@
+﻿<div class="grid-wrapper" [@routerTransition]>
+  <div class="rightTopOval"></div>
+  <div class="middleBottomOval"></div>
+  <img class="rightAbstract" src="/assets/img/Vector.svg" alt="" />
+  <img class="leftAbstract" src="/assets/img/Vector.svg" alt="" />
+  <h4 class="pwdText">Powered by <span>Autviz Solutions</span></h4>
+
+  <!-- left -->
+  <!-- Image and Content -->
+  <div class="leftContainer">
+
+    <div class="logoContainer">
+      <img src="../../assets/img/Logo/light-logo.svg" class="d-none d-md-block sidebar-logo light-logo fixlogo"
+        alt="Logo">
+      <img src="../../assets/img/Logo/dark-logo.svg" class="d-none d-md-block sidebar-logo dark-logo fixlogo"
+        alt="Logo" />
+    </div>
+    <img src="../../assets/img/Logo/dark-logo.svg" class="d-block d-md-none fixlogo" alt="Logo" />
+
+    <div class="accountContent">
+      <h4>Smart AI Assistance</h4>
+      <p>Unlock the power of AI to automate tasks, manage workflows and boost productivity effortlessly.</p>
+    </div>
+
+    <div class="entryImage-container">
+      <img src="/assets/img/account-img.svg" alt="...">
+    </div>
+
+  </div>
+
+
+
+
+  <!-- right -->
+  <!-- Form Container -->
+
+  <div class="rightContainer">
+    <div class="btnContainer d-none d-md-block">
+      <app-theme-btn></app-theme-btn>
+    </div>
+
+    <div class="form-container">
+      <h4 class="mb-3 fw-semibold fw-5">{{ "Register" | localize }}</h4>
+
+      <form autocomplete="off" #registerForm="ngForm" (ngSubmit)="save()" class="row form-input-container">
+        <div class="col-12 col-md-6">
+          <label for="country">{{ 'Full Name' | localize }}<sup style="color: red;">*</sup></label>
+          <div class="form-group">
+            <div class="input-group">
+              <input type="text" class="custom-input text-capitalize" name="fullName"
+                placeholder="{{ 'Full Name' | localize }}" required minlength="3" maxlength="30"
+                pattern="^[a-zA-Z\s'-.]+$" [(ngModel)]="model.name" #surnameModel="ngModel" #surnameEl />
+            </div>
+            <abp-validation-summary [control]="surnameModel" [controlEl]="surnameEl"></abp-validation-summary>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <label for="emailAddress">{{ 'Email Address' | localize }}<sup style="color: red;">*</sup></label>
+          <div class="form-group">
+            <div class="input-group">
+              <input type="email" class="custom-input" name="emailAddress" placeholder='Enter Email Address' required
+                pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z][a-zA-Z]*[a-zA-Z]\.[a-zA-Z]{2,}$"
+                maxlength="64" [(ngModel)]="model.emailAddress" #emailAddressModel="ngModel" #emailAddressEl />
+            </div>
+            <div *ngIf="emailAddressModel.invalid && emailAddressModel.touched" class="error-text">
+              <div *ngIf="emailAddressModel.errors?.['required']">
+                {{ 'Email address is required' | localize }}
+              </div>
+              <div *ngIf="emailAddressModel.errors?.['pattern']">
+                {{ 'Please enter a valid email address (e.g., user@domain.com)' | localize }}
+              </div>
+              <div *ngIf="emailAddressModel.errors?.['email']">
+                {{ 'Please enter a valid email address' | localize }}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <label for="password">{{ 'Password' | localize }}<sup style="color: red;">*</sup></label>
+          <div class="form-group">
+            <div class="input-group">
+              <input type="{{ passwordVisible ? 'text' : 'password' }}" class="custom-input" name="password"
+                placeholder="{{ 'Password' | localize }}" required maxlength="32" [(ngModel)]="model.password"
+                #passwordModel="ngModel" #passwordEl
+                pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$" />
+              <div class="input-group-append">
+                <button type="button" (click)="togglePasswordVisibility('password')"
+                  class="text-color py-1 px-2 eyeBtn btn">
+                  <i class="fa" [ngClass]="passwordVisible ? 'fa-eye' : 'fa-eye-slash'"></i>
+                </button>
+              </div>
+            </div>
+
+           <div *ngIf="passwordModel.invalid && passwordModel.touched" class="error-text">
+            <div *ngIf="passwordModel.errors?.['required']">
+              {{ 'This field is required' | localize }}
+            </div>
+            <div *ngIf="passwordModel.errors?.['pattern']">
+              {{ 'Password must be at least 8 characters long, including one uppercase letter, one lowercase letter, one special character and one number.' | localize }}
+            </div>
+           </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <div class="form-group">
+            <label for="country">{{ 'Country' | localize }}<sup style="color: red;">*</sup></label>
+            <div class="country-wrapper">
+              <ng-select class="" name="country" id="country" required [(ngModel)]="model.country"
+                #countryModel="ngModel" #countryEl placeholder="Select Country">
+                <ng-option *ngFor="let country of countries" [value]="country.countryName">
+                  {{ country.countryName }}
+                </ng-option>
+              </ng-select>
+            </div>
+            <abp-validation-summary [control]="countryModel" [controlEl]="countryEl"></abp-validation-summary>
+          </div>
+        </div>
+
+
+        <!-- Additional Fields -->
+        <div class="col-12 col-md-6">
+          <label for="country">{{ 'Company Name' | localize }}<sup style="color: red;">*</sup></label>
+          <div class="form-group">
+            <div class="input-group">
+              <input type="text" class="custom-input" name="agencyName" placeholder="{{ 'Company Name' | localize }}"
+                required minlength="3" maxlength="30" pattern="^(?! )[A-Za-z0-9&'\-\. ]+(?<! )$"
+                [(ngModel)]="model.fullAgencyName" #agencyNameModel="ngModel" #agencyNameEl />
+            </div>
+            <!-- Custom Error Message (Shows only if invalid AND touched) -->
+            <div *ngIf="agencyNameModel.invalid && agencyNameModel.touched" class="error-text">
+              <span *ngIf="agencyNameModel.errors?.['required']">Company name is required.</span>
+              <span *ngIf="agencyNameModel.errors?.['minlength']">Minimum 3 characters required.</span>
+              <span *ngIf="agencyNameModel.errors?.['pattern']">
+                Company name must be 3-30 characters, allow letters, numbers, &, -, ', ., and no
+                leading/trailing/consecutive spaces.
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <div class="form-group">
+            <label for="industry">{{ 'Industry' | localize }}<sup style="color: red;">*</sup></label>
+            <div class="input-group position-relative selectIndustry-wrapper">
+              <ng-select class="form-control " placeholder="Select Industry" name="industry" id="industry" required
+                [(ngModel)]="model.industry" #industryModel="ngModel" #industryEl>
+                <ng-option [value]="null" disabled>{{ 'Select Industry' | localize }}</ng-option>
+                <ng-option *ngFor="let industry of commonService.industries" [value]="industry.Value">{{
+                  industry.Name
+                  }}
+                </ng-option>
+              </ng-select>
+            </div>
+            <abp-validation-summary [control]="industryModel" [controlEl]="industryEl"></abp-validation-summary>
+          </div>
+        </div>
+
+        <div class="col-12">
+
+        </div>
+        <div class="col-12 mt-3">
+          <button type="submit" class="btn gradient-btn btn-block" [disabled]="!registerForm.form.valid || saving">
+            {{ "Register" | localize }}
+          </button>
+          <!-- back btn -->
+          <p class="mb-1 mt-1 d-flex align-items-center text-center justify-content-center fw-normal nothaveaccount">
+            Already have account?
+            <a [routerLink]="['../login']" class="ml-1 fw-500">
+              {{ "Login" | localize }}
+            </a>
+          </p>
+        </div>
+      </form>
+    </div>
+
+  </div>
+</div>

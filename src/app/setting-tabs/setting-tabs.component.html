@@ -1,0 +1,12 @@
+<section class="px-3 py-4">
+    <div class="content-fluid">
+        <p-tabView class="tab-view" [(activeIndex)]="activeTabIndex" (onChange)="onTabChange($event)">
+            <p-tabPanel *ngFor="let tab of tabs" [header]="tab.header">
+                <ng-container *ngComponentOutlet="tab.component"></ng-container>
+            </p-tabPanel>
+        </p-tabView>
+    </div>
+    
+</section>
+
+<!-- app-top-ups -->
